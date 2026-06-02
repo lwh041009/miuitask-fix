@@ -1,0 +1,39 @@
+preference:
+    geetest_url: ''  # 自定义极验接口地址，不用可留空
+    geetest_params: {}  # 自定义极验接口参数，不用可留空
+    geetest_data: {}  # 自定义极验接口数据，不用可留空
+    api_key: 'YOUR_2CAPTCHA_API_KEY'  # 2Captcha 的 API Key
+accounts:
+-   uid: 'YOUR_UID'
+    password: 'YOUR_PASSWORD_OR_MD5'  # 明文密码或32位大写MD5都可以
+    cookies:
+        deviceId: wb_xxxxxxxxxxxx  # 浏览器环境里的 deviceId
+        pass_ua: web  # 一般直接是 web
+        uLocale: zh_CN  # 一般直接是 zh_CN
+        passInfo: login-end  # 常见值是 login-end
+        cUserId: your_cUserId  # 从 api.vip.miui.com 抓到
+        miui_vip_serviceToken: your_miui_vip_serviceToken  # 从 api.vip.miui.com 抓到
+        miui_vip_slh: your_miui_vip_slh  # 从 api.vip.miui.com 抓到
+        miui_vip_ph: your_miui_vip_ph  # 从 api.vip.miui.com 抓到
+    login_user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+        (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0  # 登录时使用
+    user_agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+        like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0  # 日常任务请求使用
+    device: ''  # 可留空
+    device_model: ''  # 可留空
+    CheckIn: true  # 每日签到
+    BrowseUserPage: true  # 浏览个人主页
+    BrowsePost: true  # 浏览帖子
+    BrowseVideoPost: true  # 浏览视频帖子
+    ThumbUp: true  # 点赞任务
+    BrowseSpecialPage: true  # 浏览专题页
+    BoardFollow: true  # 加入圈子
+    CarrotPull: true  # 拔萝卜任务
+    WxSign: true  # 微信小程序额外任务
+ONEPUSH:
+    notifier: ''  # 推送方式，不需要可留空
+    params:
+        title: 小米社区签到
+        markdown: false  # 是否按 Markdown 发送
+        token: 'YOUR_PUSH_TOKEN'  # 推送平台 token
+        userid: 'YOUR_PUSH_USERID'  # 推送平台用户标识

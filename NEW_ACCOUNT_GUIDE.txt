@@ -1,0 +1,119 @@
+MIUI 自动任务 - 新账号接入说明
+
+一、核心思路
+陌生账号不要只靠“账号 + 密码”硬登。
+第一次成功登录，通常依赖浏览器真实环境尽量对齐，重点是：
+
+1. User-Agent
+2. deviceId
+3. pass_ua
+4. uLocale
+
+二、推荐流程
+1. 先在本机浏览器打开小米相关页面，并开启抓包工具。
+2. 先退出当前小米账号登录状态。
+3. 再重新手动登录这个小米账号一次。
+4. 抓包时重点盯住这两个域名：
+   - account.xiaomi.com
+   - api.vip.miui.com
+5. 在“退出后重新登录”的整个过程中，记录浏览器环境里的这些值：
+   - User-Agent
+   - deviceId
+   - pass_ua
+   - uLocale
+   - 可选：passInfo、cUserId、miui_vip_serviceToken、miui_vip_slh、miui_vip_ph
+6. 按模板把新账号写进 data/config.yaml。
+7. 先在本机运行脚本一次，不要先上服务器。
+8. 如果本机成功登录，让脚本自动补全剩余 cookie。
+9. 本机跑通后，把最终成功的 config.yaml 复制到服务器。
+10. 服务器上手动测试一次，没问题再交给定时任务。
+
+三、两个关键域名各看什么
+1. account.xiaomi.com
+   主要看登录环境相关内容，例如：
+   - deviceId
+   - pass_ua
+   - uLocale
+   - passInfo
+   - 有时还能看到 passToken、cUserId、userId
+
+2. api.vip.miui.com
+   主要看社区登录态相关内容，例如：
+   - miui_vip_serviceToken
+   - cUserId
+   - miui_vip_slh
+   - miui_vip_ph
+
+四、最低必备字段
+至少要有下面这些：
+
+1. uid
+2. password
+3. login_user_agent
+4. user_agent
+5. cookies.deviceId
+6. cookies.pass_ua
+7. cookies.uLocale
+
+五、推荐额外字段
+有这些会更稳：
+
+1. cookies.passInfo
+2. cookies.cUserId
+3. cookies.miui_vip_serviceToken
+4. cookies.miui_vip_slh
+5. cookies.miui_vip_ph
+
+六、本机成功后理想上会自动补出的字段
+如果第一次本机登录成功，脚本后续通常会自动补出：
+
+1. cookies.passToken
+2. cookies.userId
+3. cookies.passport_slh
+4. cookies.passport_ph
+5. cookies.serviceToken
+6. cookies.miui_vip_a_serviceToken
+7. cookies.miui_vip_a_slh
+8. cookies.miui_vip_a_ph
+
+七、怎么看算成功
+日志里看到下面这些，基本就是成功了：
+
+1. Cookie有效，跳过登录
+2. 小米账号登录成功
+3. 后面的每日任务能继续正常执行
+
+八、常见问题
+1. 弹短信验证或扫码验证
+原因：
+当前环境被小米判成高风险登录。
+处理：
+优先在本机先成功一次，再把成功后的 config.yaml 复制到服务器。
+
+2. 本机能跑，服务器不行
+原因：
+服务器 IP 和本机环境不同，可能继续触发风控。
+处理：
+让本机先补齐 cookie，再把最终配置覆盖到服务器。
+
+3. 二维码生成时报 PIL 缺失
+原因：
+Pillow 装到了错误的 Python 版本里。
+处理：
+把 Pillow 安装到脚本实际运行的那个 Python 解释器里。
+
+九、关于 User-Agent
+不要随便改 UA。
+UA 不是普通字符串，它属于登录环境指纹的一部分。
+如果要改，最好和已经成功登录过的真实浏览器保持一致。
+
+十、关于 deviceId
+登录请求里使用真实浏览器的 deviceId，成功率会明显更高。
+如果 login.py 已经改成“优先使用 cookies.deviceId 登录”，建议保持这个逻辑。
+
+十一、以后加新号的最稳套路
+1. 浏览器先登录一次
+2. 填模板
+3. 本机先跑通
+4. 等脚本自动补全 cookie
+5. 把最终 config.yaml 复制到服务器
